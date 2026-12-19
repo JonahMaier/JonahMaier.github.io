@@ -226,8 +226,8 @@
             <br><em>May 2023 | Minor: Data Science | GPA: 3.52| Cum Laude | Dean's List (6 Semesters)</em>
         </li>
         <li>
-            <strong style="color:#000;">Study Abroad</strong>
-            <br>Pacific Lutheran University, Northern Ireland (2023)
+            <strong style="color:#000; display:block; margin:0; padding:0;">Study Abroad</strong>
+            Pacific Lutheran University, Northern Ireland (2023)
             <br><em> Written history and spoken memory of the conflict </em>
             <br>Pacific Lutheran University, Holden Village (2020)
                     <br><em> Environmental philosophy</em>
@@ -275,7 +275,7 @@
                             </p>
                         </div>
 
-                        <a href="#Projects" class="item-folio__project-link" title="Project link">
+                        <a href="#0" class="item-folio__project-link js-proprietary" title="Details unavailable: proprietary Amazon work">
                             <i class="im im-link"></i>
                         </a>
 
@@ -305,7 +305,7 @@
                             </p>
                         </div>
 
-                        <a href="#Projects" class="item-folio__project-link" title="Project link">
+                        <a href="#0" class="item-folio__project-link js-proprietary" title="Details unavailable: proprietary Amazon work">
                             <i class="im im-link"></i>
                         </a>
 
@@ -582,9 +582,6 @@
 
             </div>
             <div class="col-four tab-full contact__infos">
-                <h4 class="h06">Phone</h4>
-                <p>Phone: (+1)206-898-4153</p>
-
                 <h4 class="h06">Email</h4>
                 <p>jonahmaier0@gmail.com<br>
 
@@ -674,6 +671,24 @@
     <script src="js/jquery-3.2.1.min.js"></script>
     <script src="js/plugins.js"></script>
     <script src="js/main.js"></script>
+
+    <!-- proprietary project notice -->
+    <div id="proprietary-notice" role="status" aria-live="polite" style="display:none; position:fixed; left:50%; bottom:3rem; transform:translateX(-50%); z-index:9999; max-width:90%; background:#111; color:#fff; padding:1.6rem 2.4rem; border-radius:6px; box-shadow:0 6px 24px rgba(0,0,0,.35); font-size:1.5rem; line-height:1.5; text-align:center;">
+        Sorry, this project can't be displayed. It contains proprietary Amazon information.
+    </div>
+    <script>
+    (function () {
+        var notice = document.getElementById('proprietary-notice'), timer;
+        document.querySelectorAll('.js-proprietary').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                notice.style.display = 'block';
+                clearTimeout(timer);
+                timer = setTimeout(function () { notice.style.display = 'none'; }, 4000);
+            });
+        });
+    })();
+    </script>
 
 </body>
 
