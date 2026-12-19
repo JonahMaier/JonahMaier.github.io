@@ -351,22 +351,33 @@
             /* submit via ajax */
             submitHandler: function(form) {
 
-                var sLoader = $('.submit-loader');
+                var sLoader = $('.submit-loader'),
+                    $form   = $(form);
 
                 $.ajax({
 
                     type: "POST",
-                    url: "inc/sendEmail.php",
-                    data: $(form).serialize(),
+                    // FormSubmit (free, no backend needed) emails submissions to this address
+                    url: "https://formsubmit.co/ajax/jonahmaier0@gmail.com",
+                    dataType: "json",
+                    headers: { "Accept": "application/json" },
+                    data: {
+                        name:     $form.find('#contactName').val(),
+                        email:    $form.find('#contactEmail').val(),   // lets you hit Reply in Gmail
+                        _subject: "Portfolio contact: " + ($form.find('#contactSubject').val() || "New message"),
+                        message:  $form.find('#contactMessage').val(),
+                        _template: "table",
+                        _captcha: "false"
+                    },
                     beforeSend: function() {
 
                         sLoader.slideDown("slow");
 
                     },
-                    success: function(msg) {
+                    success: function(res) {
 
                         // Message was sent
-                        if (msg == 'OK') {
+                        if (res && String(res.success) === 'true') {
                             sLoader.slideUp("slow");
                             $('.message-warning').fadeOut();
                             $('#contactForm').fadeOut();
@@ -375,7 +386,7 @@
                         // There was an error
                         else {
                             sLoader.slideUp("slow");
-                            $('.message-warning').html(msg);
+                            $('.message-warning').text((res && res.message) || "Something went wrong. Please try again.");
                             $('.message-warning').slideDown("slow");
                         }
 
