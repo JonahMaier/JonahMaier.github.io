@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --flow-size-overview-canvas-min-height: 480px !important;
+}</style>
+    <title>Missing Image Study | Jonah Maier</title>
+    <meta name="description" content="Case study: planning a field study on what happens when warehouse workers can't see a product image on their screen.">
+    <meta name="author" content="Jonah Maier">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+/* Shared styles for case study pages */
+:root {
+    --ink: #151515;
+    --muted: #5f5f5f;
+    --line: #e4e4e4;
+    --soft: #f6f6f4;
+    --accent: #39b54a;      /* change to match your site's accent color */
+    --accent-dark: #2a8a37;
+    --max: 760px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: "Montserrat", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.7;
+    font-size: 17px;
+}
+a { color: var(--accent-dark); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* top bar */
+.topbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 24px; background: rgba(255,255,255,.95);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(6px);
+}
+.topbar a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+.topbar a:hover { color: var(--accent-dark); }
+
+/* hero */
+.hero { background: var(--ink); color: #fff; padding: 88px 24px 72px; }
+.hero .wrap { max-width: var(--max); margin: 0 auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 13px; color: var(--accent); font-weight: 700; margin: 0 0 12px; }
+.hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 0 0 18px; }
+.hero p.lead { font-size: 19px; color: #d8d8d8; margin: 0; max-width: 640px; }
+
+.meta {
+    max-width: var(--max); margin: -36px auto 0; padding: 28px;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 28px;
+    position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+.meta h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0 0 4px; }
+.meta p { margin: 0; font-size: 15px; line-height: 1.5; }
+
+/* body */
+main { padding: 24px 24px 80px; }
+section { max-width: var(--max); margin: 64px auto 0; }
+section h2 { font-size: 28px; line-height: 1.25; margin: 0 0 16px; }
+section h3 { font-size: 19px; margin: 28px 0 8px; }
+.num { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-dark); font-weight: 700; margin-bottom: 6px; }
+
+.tldr { background: var(--soft); border-left: 4px solid var(--accent); padding: 22px 26px; border-radius: 0 8px 8px 0; }
+.tldr p { margin: 0; }
+.tldr p + p { margin-top: 10px; }
+
+/* process steps */
+.steps { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: s; }
+.steps li { position: relative; padding: 0 0 22px 56px; border-left: 2px solid var(--line); margin-left: 18px; }
+.steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.steps li::before {
+    counter-increment: s; content: counter(s);
+    position: absolute; left: -19px; top: -2px; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+}
+.steps strong { display: block; }
+.steps span { color: var(--muted); font-size: 16px; }
+
+/* 2x2 design grid */
+.grid2 { display: grid; grid-template-columns: 140px 1fr 1fr; gap: 8px; margin: 22px 0 8px; font-size: 15px; }
+.grid2 div { padding: 14px; border-radius: 6px; text-align: center; }
+.grid2 .h { font-weight: 700; background: transparent; }
+.grid2 .r { font-weight: 700; text-align: left; display: flex; align-items: center; }
+.grid2 .c { background: var(--soft); border: 1px solid var(--line); }
+.caption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+figure { margin: 24px 0 0; }
+figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 22px 0; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.stat b { display: block; font-size: 30px; line-height: 1.1; }
+.stat span { font-size: 14px; color: var(--muted); }
+
+.insight { background: var(--ink); color: #fff; border-radius: 10px; padding: 30px 32px; margin-top: 22px; }
+.insight .num { color: var(--accent); }
+.insight p { margin: 0; font-size: 19px; line-height: 1.6; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15px; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn {
+    display: inline-block; padding: 12px 22px; border-radius: 6px; text-decoration: none;
+    font-weight: 600; font-size: 15px; border: 2px solid var(--ink); color: var(--ink);
+}
+.btn.primary { background: var(--ink); color: #fff; }
+.btn:hover { border-color: var(--accent-dark); color: var(--accent-dark); }
+.btn.primary:hover { background: var(--accent-dark); color: #fff; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 600px) {
+    body { font-size: 16px; }
+    .grid2 { grid-template-columns: 96px 1fr 1fr; font-size: 13px; }
+    .insight { padding: 24px; }
+    .insight p { font-size: 17px; }
+}
+
+/* ---- added for additional case studies ---- */
+.visually-hidden { position: absolute; left: -9999px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; background: #fff; }
+.card .num { margin-bottom: 4px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
+.principles { counter-reset: p; list-style: none; padding: 0; margin: 22px 0 0; }
+.principles li { counter-increment: p; border-top: 1px solid var(--line); padding: 18px 0 18px 54px; position: relative; }
+.principles li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 16px; font-weight: 700; font-size: 22px; color: var(--accent-dark); }
+.principles strong { display: block; font-size: 17px; }
+.principles span { color: var(--muted); font-size: 15px; }
+.principles small { display: block; margin-top: 4px; font-size: 13px; color: #8a8a8a; }
+.diagram { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fff; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.tag { display: inline-block; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
+
+</style>
+</head>
+
+<body>
+
+<nav class="topbar" aria-label="Case study navigation">
+    <a href="index.html#Projects">← Back to projects</a>
+    <a href="index.html">Jonah Maier</a>
+</nav>
+
+<header class="hero">
+    <div class="wrap">
+        <p class="eyebrow">Case study · Field research · In progress</p>
+        <h1>What happens when the picture is missing?</h1>
+        <p class="lead">Warehouse workers find items fast by glancing at a product photo on their screen. When the photo doesn't load, they have to slow down and search. I planned a two-phase field study to measure that slowdown, learn how workers cope, and design a better screen.</p>
+    </div>
+</header>
+
+<main>
+
+    <div class="meta" role="list">
+        <div role="listitem"><h2>My role</h2><p>Wrote the research plan and observation protocol with a UX research team</p></div>
+        <div role="listitem"><h2>Context</h2><p>UX research apprenticeship, warehouse operations</p></div>
+        <div role="listitem"><h2>Timeline</h2><p>2025, ongoing</p></div>
+        <div role="listitem"><h2>Methods</h2><p>Timed field observation, short interviews, co-design, usability testing</p></div>
+        <div role="listitem"><h2>Status</h2><p>Data collection and analysis in progress</p></div>
+    </div>
+
+    <section aria-labelledby="tldr">
+        <h2 id="tldr" class="visually-hidden">Summary</h2>
+        <div class="tldr">
+            <p><strong>The question:</strong> How much does a missing product image slow workers down, and what could the screen or training do to help?</p>
+            <p><strong>What I did:</strong> I turned a frustration I'd seen on the floor into a research plan, with a timed observation protocol, short interviews and a follow-up design phase.</p>
+            <p><strong>What's interesting:</strong> The study was designed so observers could measure real behavior without changing it, while still being open with workers about what was collected.</p>
+        </div>
+    </section>
+
+    <p class="caption" style="max-width:var(--max);margin:18px auto 0;">Details have been generalized to protect confidential company information. No real data is shown.</p>
+
+    <!-- 01 -->
+    <section aria-labelledby="problem">
+        <span class="num">01 · The problem</span>
+        <h2 id="problem">A small glitch on a fast-paced job</h2>
+        <p>Workers who pick items for orders move quickly and are measured on speed. Their screen shows a photo of the next item, and they're trained to use it as a shortcut: spot the right color and shape, grab it, move on.</p>
+        <p>Sometimes the photo doesn't appear, or takes too long to load. Then the worker has to read labels, compare item descriptions or search by hand. I'd seen this from my years managing operations, and I'd heard workers say it was frustrating. No one had measured how often it happened or how much time it cost.</p>
+        <p>The aim was to make the job easier by removing a barrier workers deal with every day.</p>
+    </section>
+
+    <!-- 02 -->
+    <section aria-labelledby="questions">
+        <span class="num">02 · Research questions</span>
+        <h2 id="questions">What I wanted to learn</h2>
+        <div class="cards">
+            <div class="card"><span class="num">Q1</span><h3>Training</h3><p>How are workers currently taught to find an item when there's no picture?</p></div>
+            <div class="card"><span class="num">Q2</span><h3>Impact</h3><p>How do missing pictures affect workers' speed and experience?</p></div>
+            <div class="card"><span class="num">Q3</span><h3>Design</h3><p>What changes to the screen could make these picks easier?</p></div>
+        </div>
+    </section>
+
+    <!-- 03 -->
+    <section aria-labelledby="process">
+        <span class="num">03 · Study plan</span>
+        <h2 id="process">Two phases: understand, then design</h2>
+        <ol class="steps">
+            <li><strong>Phase 1: Observe</strong><span>Trained observers watch experienced workers for five minutes and time each pick. They note which picks had no picture and which pictures took more than a second to load.</span></li>
+            <li><strong>Phase 1: Ask</strong><span>After each observation, the observer explains what was measured and asks the worker what strategies they use when the picture is missing.</span></li>
+            <li><strong>Phase 1: Analyze and share back</strong><span>Compare average pick times with and without a picture, and gather workers' strategies into a short write-up. Every worker is invited to read it and join a debrief.</span></li>
+            <li><strong>Phase 2: Design with engineers</strong><span>Work with the team that builds the screen to sketch interface changes based on what workers told us.</span></li>
+            <li><strong>Phase 2: Test on site</strong><span>Run short usability tests of the design options with workers to see which one helps most.</span></li>
+        </ol>
+    </section>
+
+    <!-- 04 -->
+    <section aria-labelledby="decisions">
+        <span class="num">04 · Design decisions</span>
+        <h2 id="decisions">Making the study fair to workers and to the data</h2>
+        <table>
+            <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Didn't tell workers we were watching for missing pictures</strong> until afterward</td><td>If workers knew, they might change how they handle those picks and the timing data would be skewed.</td></tr>
+                <tr><td><strong>Debriefed every worker right after</strong> and invited everyone to the results session</td><td>Withholding the focus is only fair if it's short-lived. Workers learn exactly what was collected, and their strategies help shape the solution.</td></tr>
+                <tr><td><strong>Only observed fully trained workers</strong></td><td>New workers are still learning and slower overall. That would make it hard to tell whether delays came from the missing picture.</td></tr>
+                <tr><td><strong>Compared each worker against themselves</strong></td><td>Comparing a worker's picks with and without a picture controls for differences in individual speed.</td></tr>
+                <tr><td><strong>Tracked slow-loading pictures separately</strong></td><td>A picture that loads late may cause a different problem than one that never loads, and could need a different fix.</td></tr>
+                <tr><td><strong>Kept a shared log of who was observed</strong></td><td>Prevents counting the same worker twice across shifts and observers.</td></tr>
+                <tr><td><strong>Wrote a one-page protocol</strong> for observers</td><td>Several managers would run observations. Simple, consistent steps keep the data comparable.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 05 -->
+    <section aria-labelledby="artifact">
+        <span class="num">05 · Artifact</span>
+        <h2 id="artifact">The observation sheet</h2>
+        <p>This is a recreated version of what observers fill in during each five-minute session. The fields are real; the content has been generalized and contains no data.</p>
+        <table>
+            <thead><tr><th>Field</th><th>What the observer records</th></tr></thead>
+            <tbody>
+                <tr><td>Pick number</td><td>Each completed pick, timed with a lap timer</td></tr>
+                <tr><td>Picture shown?</td><td>Yes / no, noted by pick number</td></tr>
+                <tr><td>Slow load</td><td>Count of pictures taking more than a second to appear</td></tr>
+                <tr><td>Average time: with picture</td><td>Calculated after the session</td></tr>
+                <tr><td>Average time: no picture</td><td>Calculated after the session</td></tr>
+                <tr><td>Worker's strategies</td><td>In their own words, from the debrief</td></tr>
+                <tr><td>Other observations</td><td>Anything else that affected the picks</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 06 -->
+    <section aria-labelledby="learned">
+        <span class="num">06 · What I've learned so far</span>
+        <h2 id="learned">Planning research inside a live operation</h2>
+        <div class="insight">
+            <span class="num">Key insight</span>
+            <p>In the field, the study has to fit the work, not the other way around. Five-minute sessions, a simple timer and a one-page protocol made it possible to collect data without slowing anyone down.</p>
+        </div>
+        <ul>
+            <li><strong>My operations background helped.</strong> I knew when observations would disrupt the floor least and which workers to include.</li>
+            <li><strong>Ethics shaped the method.</strong> Balancing honest data with respect for workers led to the debrief and results session.</li>
+            <li><strong>Workers are the experts.</strong> Their workarounds are likely the best starting point for the screen redesign.</li>
+        </ul>
+    </section>
+
+    <!-- 07 -->
+    <section aria-labelledby="next">
+        <span class="num">07 · Next steps</span>
+        <h2 id="next">What comes next</h2>
+        <p>Once the observations are analyzed, the findings will shape Phase 2. Ideas worth testing include showing the item's key details more clearly when no picture loads, and adding workers' best strategies to training. I'll update this page as the work moves forward.</p>
+        <div class="cta">
+            <a class="btn" href="index.html#Projects">See more projects</a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © Jonah Maier · <a href="mailto:jonahmaier0@gmail.com">jonahmaier0@gmail.com</a>
+</footer>
+
+
+
+</body></html>
