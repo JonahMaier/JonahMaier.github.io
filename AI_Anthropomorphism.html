@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+    <title>Anthropomorphism in AI | Jonah Maier</title>
+    <meta name="description" content="Case study: a senior capstone literature review on why people treat AI as human, turned into design principles for chatbots and robots.">
+    <meta name="author" content="Jonah Maier">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+/* Shared styles for case study pages */
+:root {
+    --ink: #151515;
+    --muted: #5f5f5f;
+    --line: #e4e4e4;
+    --soft: #f6f6f4;
+    --accent: #39b54a;      /* change to match your site's accent color */
+    --accent-dark: #2a8a37;
+    --max: 760px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: "Montserrat", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.7;
+    font-size: 17px;
+}
+a { color: var(--accent-dark); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* top bar */
+.topbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 24px; background: rgba(255,255,255,.95);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(6px);
+}
+.topbar a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+.topbar a:hover { color: var(--accent-dark); }
+
+/* hero */
+.hero { background: var(--ink); color: #fff; padding: 88px 24px 72px; }
+.hero .wrap { max-width: var(--max); margin: 0 auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 13px; color: var(--accent); font-weight: 700; margin: 0 0 12px; }
+.hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 0 0 18px; }
+.hero p.lead { font-size: 19px; color: #d8d8d8; margin: 0; max-width: 640px; }
+
+.meta {
+    max-width: var(--max); margin: -36px auto 0; padding: 28px;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 28px;
+    position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.06);
+}
+.meta h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0 0 4px; }
+.meta p { margin: 0; font-size: 15px; line-height: 1.5; }
+
+/* body */
+main { padding: 24px 24px 80px; }
+section { max-width: var(--max); margin: 64px auto 0; }
+section h2 { font-size: 28px; line-height: 1.25; margin: 0 0 16px; }
+section h3 { font-size: 19px; margin: 28px 0 8px; }
+.num { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-dark); font-weight: 700; margin-bottom: 6px; }
+
+.tldr { background: var(--soft); border-left: 4px solid var(--accent); padding: 22px 26px; border-radius: 0 8px 8px 0; }
+.tldr p { margin: 0; }
+.tldr p + p { margin-top: 10px; }
+
+/* process steps */
+.steps { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: s; }
+.steps li { position: relative; padding: 0 0 22px 56px; border-left: 2px solid var(--line); margin-left: 18px; }
+.steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.steps li::before {
+    counter-increment: s; content: counter(s);
+    position: absolute; left: -19px; top: -2px; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+}
+.steps strong { display: block; }
+.steps span { color: var(--muted); font-size: 16px; }
+
+/* 2x2 design grid */
+.grid2 { display: grid; grid-template-columns: 140px 1fr 1fr; gap: 8px; margin: 22px 0 8px; font-size: 15px; }
+.grid2 div { padding: 14px; border-radius: 6px; text-align: center; }
+.grid2 .h { font-weight: 700; background: transparent; }
+.grid2 .r { font-weight: 700; text-align: left; display: flex; align-items: center; }
+.grid2 .c { background: var(--soft); border: 1px solid var(--line); }
+.caption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+figure { margin: 24px 0 0; }
+figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 22px 0; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.stat b { display: block; font-size: 30px; line-height: 1.1; }
+.stat span { font-size: 14px; color: var(--muted); }
+
+.insight { background: var(--ink); color: #fff; border-radius: 10px; padding: 30px 32px; margin-top: 22px; }
+.insight .num { color: var(--accent); }
+.insight p { margin: 0; font-size: 19px; line-height: 1.6; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15px; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn {
+    display: inline-block; padding: 12px 22px; border-radius: 6px; text-decoration: none;
+    font-weight: 600; font-size: 15px; border: 2px solid var(--ink); color: var(--ink);
+}
+.btn.primary { background: var(--ink); color: #fff; }
+.btn:hover { border-color: var(--accent-dark); color: var(--accent-dark); }
+.btn.primary:hover { background: var(--accent-dark); color: #fff; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 600px) {
+    body { font-size: 16px; }
+    .grid2 { grid-template-columns: 96px 1fr 1fr; font-size: 13px; }
+    .insight { padding: 24px; }
+    .insight p { font-size: 17px; }
+}
+
+/* ---- added for additional case studies ---- */
+.visually-hidden { position: absolute; left: -9999px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; background: #fff; }
+.card .num { margin-bottom: 4px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
+.principles { counter-reset: p; list-style: none; padding: 0; margin: 22px 0 0; }
+.principles li { counter-increment: p; border-top: 1px solid var(--line); padding: 18px 0 18px 54px; position: relative; }
+.principles li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 16px; font-weight: 700; font-size: 22px; color: var(--accent-dark); }
+.principles strong { display: block; font-size: 17px; }
+.principles span { color: var(--muted); font-size: 15px; }
+.principles small { display: block; margin-top: 4px; font-size: 13px; color: #8a8a8a; }
+.diagram { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fff; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.tag { display: inline-block; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
+
+</style>
+</head>
+
+<body>
+
+<nav class="topbar" aria-label="Case study navigation">
+    <a href="index.html#Projects">← Back to projects</a>
+    <a href="index.html">Jonah Maier</a>
+</nav>
+
+<header class="hero">
+    <div class="wrap">
+        <p class="eyebrow">Case study · Literature review · AI &amp; psychology</p>
+        <h1>How human should AI feel?</h1>
+        <p class="lead">For my senior capstone, I reviewed more than 20 studies on why people treat robots and chatbots as if they were alive. Then I turned the findings into design guidance. The main lesson: more human-like isn't always better. It depends on who is using the AI and why.</p>
+    </div>
+</header>
+
+<main>
+
+    <div class="meta" role="list">
+        <div role="listitem"><h2>My role</h2><p>Sole author: research question, literature search, synthesis, paper and poster</p></div>
+        <div role="listitem"><h2>Context</h2><p>Senior capstone, Psychology, Pacific Lutheran University</p></div>
+        <div role="listitem"><h2>Timeline</h2><p>Spring 2023</p></div>
+        <div role="listitem"><h2>Methods</h2><p>Literature review, thematic synthesis, scenario-based analysis</p></div>
+        <div role="listitem"><h2>Output</h2><p>Research paper and poster presentation</p></div>
+    </div>
+
+    <section aria-labelledby="tldr">
+        <h2 id="tldr" class="visually-hidden">Summary</h2>
+        <div class="tldr">
+            <p><strong>The question:</strong> How can people who design AI use what psychology knows about human perception to build better interactions?</p>
+            <p><strong>What I did:</strong> I reviewed research from psychology, human-robot interaction, marketing and neuroscience. I organized it into three themes and tested the findings against realistic scenarios, like a chatbot handling an angry customer.</p>
+            <p><strong>What I found:</strong> The best level of human-likeness changes with the situation. A friendly, human-feeling chatbot keeps people engaged in a survey, but the same traits make angry customers angrier.</p>
+        </div>
+    </section>
+
+    <!-- 01 -->
+    <section aria-labelledby="problem">
+        <span class="num">01 · The problem</span>
+        <h2 id="problem">Companies are adding AI everywhere, often by guessing</h2>
+        <p>When I started this project in early 2023, companies were quickly adding chatbots and robots to customer service, retail and food service. Many of those decisions treated human-likeness as automatically good: a name, a face, a friendly personality.</p>
+        <p>Psychology has decades of research on how people decide whether something seems alive, likeable or trustworthy. That research rarely reaches the people building these products. My goal was to connect the two fields.</p>
+    </section>
+
+    <!-- 02 -->
+    <section aria-labelledby="process">
+        <span class="num">02 · Process</span>
+        <h2 id="process">How I approached it</h2>
+        <ol class="steps">
+            <li><strong>Set the question</strong><span>I narrowed a broad interest in AI down to a design question: what about human perception should shape how an AI looks, moves and talks?</span></li>
+            <li><strong>Searched the literature</strong><span>I gathered peer-reviewed work from social robotics, human-computer interaction, consumer psychology, developmental psychology and neuroscience. I cited 22 sources in the final paper.</span></li>
+            <li><strong>Grouped findings into themes</strong><span>I sorted the studies into three themes: <em>animacy</em> (how alive something seems), <em>modality</em> (a physical robot vs. an on-screen chatbot) and <em>value systems</em> (how AI makes decisions).</span></li>
+            <li><strong>Tested the findings against scenarios</strong><span>I applied the research to realistic situations, like a robot teaching assistant, an all-AI clothing store and a customer-service chatbot. That showed where the findings agree and where they conflict.</span></li>
+            <li><strong>Communicated the results</strong><span>I wrote the full paper, then reduced it to a one-page poster for the capstone presentation.</span></li>
+        </ol>
+    </section>
+
+    <!-- 03 -->
+    <section aria-labelledby="themes">
+        <span class="num">03 · Synthesis</span>
+        <h2 id="themes">Three themes</h2>
+        <div class="cards">
+            <div class="card">
+                <span class="num">Theme 1</span>
+                <h3>Animacy</h3>
+                <p>How alive something seems. People judge this from movement, perceived intelligence and conversation style, and the cues they rely on change as children grow up.</p>
+            </div>
+            <div class="card">
+                <span class="num">Theme 2</span>
+                <h3>Modality</h3>
+                <p>A physical robot or an on-screen chatbot. Physical robots can be more persuasive but risk feeling eerie and can't yet sync speech with lip movement. Chatbots depend on personality and conversation skill.</p>
+            </div>
+            <div class="card">
+                <span class="num">Theme 3</span>
+                <h3>Value systems</h3>
+                <p>How AI decides what to do. Robotics researchers often model these systems on the brain's reward prediction, which raises ethical questions as AI acts more independently.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 -->
+    <section aria-labelledby="valley">
+        <span class="num">04 · Key concept</span>
+        <h2 id="valley">The uncanny valley</h2>
+        <p>As something looks more human, people tend to like it more, until it gets <em>almost</em> human. At that point, people feel uneasy and start avoiding social contact with it. Movement makes the effect stronger. A 2022 meta-analysis also found that most studies never tested robots near the "highly human" end, so there's a gap in the research.</p>
+        <figure class="diagram">
+            <svg viewBox="0 0 640 300" role="img" aria-labelledby="uvTitle uvDesc">
+                <title id="uvTitle">The uncanny valley (conceptual)</title>
+                <desc id="uvDesc">Liking rises as human-likeness increases, drops sharply when something is almost but not quite human, and rises again near full human-likeness. Most research has tested only the lower half of the human-likeness range.</desc>
+                <rect x="60" y="20" width="230" height="230" fill="#f6f6f4"></rect>
+                <text x="175" y="40" text-anchor="middle" font-size="12" fill="#5f5f5f">Where most research has been done</text>
+                <line x1="60" y1="250" x2="610" y2="250" stroke="#151515" stroke-width="1.5"></line>
+                <line x1="60" y1="250" x2="60" y2="20" stroke="#151515" stroke-width="1.5"></line>
+                <path d="M60,220 C180,200 300,130 400,95 C430,85 445,90 460,140 C475,200 490,240 505,235 C540,220 560,120 600,50" fill="none" stroke="#2a8a37" stroke-width="3.5" stroke-linecap="round"></path>
+                <circle cx="503" cy="236" r="5" fill="#151515"></circle>
+                <text x="503" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#151515">Uncanny valley</text>
+                <text x="140" y="196" font-size="12" fill="#5f5f5f">Industrial robot</text>
+                <text x="345" y="80" font-size="12" fill="#5f5f5f">Cartoon / pet robot</text>
+                <text x="560" y="40" font-size="12" fill="#5f5f5f" text-anchor="middle">Real human</text>
+                <text x="335" y="285" text-anchor="middle" font-size="13" fill="#151515">Human-likeness →</text>
+                <text x="30" y="135" text-anchor="middle" font-size="13" fill="#151515" transform="rotate(-90 30 135)">Liking →</text>
+            </svg>
+        </figure>
+        <p class="caption">Conceptual diagram based on Mori, MacDorman &amp; Kageki (2012) and Mara, Appel &amp; Gnambs (2022). Not drawn from data.</p>
+    </section>
+
+    <!-- 05 -->
+    <section aria-labelledby="tension">
+        <span class="num">05 · The most interesting finding</span>
+        <h2 id="tension">The same traits help in one situation and hurt in another</h2>
+        <p>Two strands of research seemed to disagree, and comparing them led to my main conclusion:</p>
+        <table>
+            <thead><tr><th>Situation</th><th>Effect of a more human-like chatbot</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Completing an online survey</strong><br><span class="tag">Rhim et al., 2022</span></td><td>People felt more heard and stayed more engaged. However, they also felt more <em>judged</em> when giving personal answers.</td></tr>
+                <tr><td><strong>An angry customer contacting support</strong><br><span class="tag">Crolic et al., 2022</span></td><td>Satisfaction and buying intent <em>dropped</em>. Human-like design raised expectations the bot couldn't meet.</td></tr>
+                <tr><td><strong>Talking with a chatbot generally</strong><br><span class="tag">Schuetzler et al., 2020</span></td><td>Tailored responses that referred back to earlier messages felt more human, useful and enjoyable.</td></tr>
+                <tr><td><strong>Choosing a chatbot's personality</strong><br><span class="tag">Youn &amp; Jin, 2021</span></td><td>People rated an "assistant" personality as more competent than a "friend" personality.</td></tr>
+            </tbody>
+        </table>
+        <div class="insight">
+            <span class="num">Key insight</span>
+            <p>Human-likeness shouldn't be fixed at one level. Designers should match it to the user's emotional state and goal, and possibly adjust it during an interaction, such as making the bot less human-like when a user gets frustrated.</p>
+        </div>
+    </section>
+
+    <!-- 06 -->
+    <section aria-labelledby="principles">
+        <span class="num">06 · Design guidance</span>
+        <h2 id="principles">What I'd tell a team building an AI assistant</h2>
+        <ol class="principles">
+            <li><strong>Design for the user's emotional state, not the brand personality</strong><span>Use warmer, more human-like traits for engagement tasks, and plainer, more efficient ones when users are frustrated.</span><small>Crolic et al., 2022 · Rhim et al., 2022</small></li>
+            <li><strong>Make conversation skill the priority over appearance</strong><span>Remembering what the user said earlier does more for perceived humanness and enjoyment than adding a face.</span><small>Schuetzler et al., 2020 · Bartneck et al., 2009</small></li>
+            <li><strong>Stay out of the uncanny valley</strong><span>Choose clearly stylized designs over near-realistic ones, especially when the technology can't match speech to lip movement.</span><small>Mori et al., 2012 · Wang et al., 2020 · Riek &amp; Robinson, 2009</small></li>
+            <li><strong>Pair gestures with eye contact, or skip them</strong><span>Robot gestures were persuasive only when the robot was also looking at the listener. Without eye contact, people rated them negatively.</span><small>Ham, Cuijpers &amp; Cabibihan, 2015</small></li>
+            <li><strong>Treat privacy as part of the design</strong><span>The more human-like the AI feels, the more people feel judged when sharing personal information. Be clear about what's stored and why.</span><small>Rhim et al., 2022</small></li>
+            <li><strong>Match the role to the task</strong><span>Users who want help want an assistant, not a friend.</span><small>Youn &amp; Jin, 2021</small></li>
+        </ol>
+    </section>
+
+    <!-- 07 -->
+    <section aria-labelledby="next">
+        <span class="num">07 · Reflection</span>
+        <h2 id="next">Looking back, and what I'd test next</h2>
+        <p>This project made me interested in HCI before I knew the field had a name. Looking back, I'd make three changes:</p>
+        <ul>
+            <li><strong>Narrow the scope.</strong> The value systems theme leaned toward neuroscience and was less useful for design than the other two themes. Next time, I'd focus on conversational AI.</li>
+            <li><strong>Add users.</strong> A literature review shows what's been studied, not what <em>these</em> users need. I'd add interviews or a quick concept test.</li>
+            <li><strong>Turn the main finding into a study.</strong> For example, a support chatbot that becomes less human-like when a user seems frustrated could be compared with a fixed-personality chatbot on satisfaction and task completion.</li>
+        </ul>
+        <p>Since 2023, AI chat tools have become part of everyday products. The question of how human an AI should feel now affects millions of people, and it's one I want to keep working on.</p>
+
+        <div class="cta">
+            <a class="btn primary" href="Capstone_poster_Maier.pdf" target="_blank" rel="noopener">View the poster (PDF)</a>
+            <a class="btn" href="Capstone Final Manuscript.pdf" target="_blank" rel="noopener">Read the full paper (PDF)</a>
+            <a class="btn" href="index.html#Projects">See more projects</a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © Jonah Maier · <a href="mailto:jonahmaier0@gmail.com">jonahmaier0@gmail.com</a>
+</footer>
+
+
+
+</body></html>
